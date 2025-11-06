@@ -1,13 +1,148 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root{
+  --accent: #ff6600;
+  --success: #0f9d58;
+  --danger: #db4437;
+  --muted: #6c757d;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* reset body */
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: #f7f8fa;
+  color: #1f1f1f;
+}
+
+/* Topbar fixed */
+.topbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1100;
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+  height: 54px;
+  display: flex;
+  align-items: center;
+}
+
+.text-orange {
+  color: orange !important;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-link:hover {
+  color: orange !important;
+  transition: 0.2s ease;
+}
+
+.dropdown-menu {
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.dropdown-item:hover {
+  background-color: #fff5e6;
+  color: orange !important;
+}
+
+.hover-pointer {
+  cursor: pointer;
+}
+
+
+/* make main area start below topbar */
+.app-body {
+  display: flex;
+  margin-top: 54px; /* same as topbar height */
+  min-height: calc(100vh - 54px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  border-right: 1px solid #ececec;
+  background: #fff;
+  min-height: calc(100vh - 54px);
+  padding-top: 12px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Compact watchlist rows */
+.stock-item {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f3f5;
+  cursor: pointer;
+}
+.stock-item .meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+.stock-item:hover {
+  background: #fafbfc;
+}
+
+/* Main content area */
+.main-panel {
+  flex: 1;
+  padding: 18px;
+}
+
+/* Chart card */
+.chart-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+/* Portfolio summary small cards */
+.port-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* small helper classes */
+.text-small { font-size: 13px; }
+.text-muted-2 { color: #6c757d; }
+
+/* footer bottom nav on small screens */
+@media (max-width: 768px) {
+  .sidebar { width: 220px; }
+  .topbar .center-nav { display: none; }
+}
+
+.fund-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.fund-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.card {
+  border-radius: 10px !important;
+}
+
+button.btn-link {
+  text-decoration: none !important;
+  font-size: 0.85rem;
+}
+
+.text-orange {
+  color: orange !important;
 }
