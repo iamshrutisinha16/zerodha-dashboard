@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 
 const OrderModal = ({ show, onHide, stock, mode }) => {
   const [qty, setQty] = useState(1);
   const [price, setPrice] = useState(stock ? stock.price : 0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (stock) setPrice(stock.price);
   }, [stock]);
 
@@ -15,25 +15,52 @@ const OrderModal = ({ show, onHide, stock, mode }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered>
-      <Modal.Header closeButton>
-        <Modal.Title>{mode === "buy" ? "Buy" : "Sell"} {stock?.symbol}</Modal.Title>
+    <Modal
+      show={show}
+      onHide={onHide}
+      centered
+      backdrop="static"
+      size="md"
+      contentClassName="order-modal-content"
+    >
+      <Modal.Header closeButton className="py-2">
+        <Modal.Title className="fs-6">
+          {mode === "buy" ? "Buy" : "Sell"} {stock?.symbol}
+        </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+
+      <Modal.Body className="pb-2">
         <Form>
-          <Form.Group className="mb-2">
-            <Form.Label>Quantity</Form.Label>
-            <Form.Control type="number" value={qty} onChange={(e) => setQty(Number(e.target.value))} />
+          <Form.Group className="mb-3">
+            <Form.Label className="small fw-semibold">Quantity</Form.Label>
+            <Form.Control
+              type="number"
+              value={qty}
+              min={1}
+              onChange={(e) => setQty(Number(e.target.value))}
+              className="shadow-sm"
+            />
           </Form.Group>
 
-          <Form.Group className="mb-2">
-            <Form.Label>Price</Form.Label>
-            <Form.Control type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))} />
+          <Form.Group className="mb-3">
+            <Form.Label className="small fw-semibold">Price</Form.Label>
+            <Form.Control
+              type="number"
+              value={price}
+              onChange={(e) => setPrice(Number(e.target.value))}
+              className="shadow-sm"
+            />
           </Form.Group>
 
-          <div className="d-flex gap-2 mt-3">
-            <Button variant="secondary" onClick={onHide}>Cancel</Button>
-            <Button variant={mode === "buy" ? "success" : "danger"} onClick={placeOrder}>
+          <div className="d-flex justify-content-end gap-2 mt-3 flex-wrap">
+            <Button variant="secondary" onClick={onHide} size="sm">
+              Cancel
+            </Button>
+            <Button
+              variant={mode === "buy" ? "success" : "danger"}
+              onClick={placeOrder}
+              size="sm"
+            >
               {mode === "buy" ? "Buy" : "Sell"}
             </Button>
           </div>

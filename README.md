@@ -5,44 +5,47 @@ This project represents the **post-login interface** of a trading app — where 
 
 ---
 
-## 🚀 Features
+##  Features
 
-- 🔐 **Post-login Dashboard** — simulates a trading app after login  
-- 📊 **Market Overview** — live-style NIFTY & BANK NIFTY display  
-- 📈 **Portfolio Summary** — shows total value, invested amount, and P&L  
-- 💼 **Orders & Bids Pages** — list and manage IPO/PO applications  
-- 💸 **Funds Page** — details of equity and commodity margins, available balance, and collateral  
-- 👁️ **Sidebar Watchlist** — real-time stock watch with prices & change  
-- ⚙️ **Settings Page** — update name, email, and account preferences  
-- 🧭 **Topbar Navigation** — Dashboard, Orders, Portfolio, Bids, Funds, and Settings tabs with active orange hover  
-- 🪪 **User Dropdown Menu** — Privacy mode, Console, Coin, Support, Invite Friends, Logout options  
-- ✨ **Animations** — smooth transitions using Framer Motion  
-- 💻 **Fully Responsive UI** — clean, light design using React-Bootstrap  
+- Dashboard with NIFTY & BANK NIFTY updates  
+- Sidebar watchlist with stock prices and changes  
+- Portfolio summary showing invested value and P&L  
+- Orders and Bids pages with IPO/PO listings  
+- Funds page showing equity and commodity balances  
+- Settings page for user profile and preferences  
+- Smooth page animations  
+- Clean, responsive design using React Bootstrap 
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
-- **React 18+**
-- **React Bootstrap**
-- **Framer Motion**
-- **React Icons**
-- **React Router DOM**
-- **ESLint**
+The project is built using the following technologies:
+
+- React  
+- React Bootstrap  
+- Framer Motion  
+- React Icons  
+- React Router DOM  
+- ESLint  
 
 ---
 
-## 📂 Folder Structure
+## Folder Structure
 src/
 │
-├── 📁 components/           # Reusable UI building blocks
+├── components/             # Reusable UI building blocks
 │   ├── Sidebar.jsx          # Watchlist & stock navigation
 │   ├── Topbar.jsx           # Main navigation bar + user menu
 │   ├── PortfolioSummary.jsx # Portfolio value, invested, P&L
 │   ├── ChartSection.jsx     # Market chart area
-│   └── Watchlist.jsx        # List of stocks with price & change
+│   ├── Watchlist.jsx        # List of stocks with price & change
+│   ├── StockRow.jsx         # Individual stock row component (used in Watchlist)
+│   ├── OrderModal.jsx       # Modal for creating / viewing orders
+│   └── AccountOverview.jsx  # Dashboard overview for user account (funds, stats, etc.)
+
 │
-├── 📁 pages/                # All major app pages
+├──  pages/                  # All major app pages
 │   ├── Dashboard.jsx        # Overview of charts and positions
 │   ├── Orders.jsx           # User’s executed & pending orders
 │   ├── Portfolio.jsx        # Holdings and P&L overview
@@ -50,7 +53,7 @@ src/
 │   ├── Funds.jsx            # Equity & Commodity funds section
 │   └── Settings.jsx         # User profile and preferences
 │
-├── 📁 data/                 # Local mock data sources
+├──  data/                   # Local mock data sources
 │   ├── watchlistData.js     # Watchlist stock data
 │   ├── portfolioData.js     # Portfolio holdings
 │   ├── bidsData.js          # IPO/PO information
@@ -59,11 +62,11 @@ src/
 ├── App.jsx                  # Main app layout with routing
 └── index.js                 # Entry point
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 1. **Clone this repository**
    ```bash
-   git clone https://github.com/your-username/zerodha-dashboard.git
+   git clone https://github.com/shrutisinha74168/zerodha-dashboard/
 
 ## Install all dependencies
 npm install

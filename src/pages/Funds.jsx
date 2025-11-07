@@ -40,13 +40,19 @@ const Funds = () => {
 
   return (
     <motion.div
-      className="p-4"
+      className="funds-page p-4"
+      style={{
+        marginLeft: "280px",
+        marginTop: "5px",
+        backgroundColor: "#fff",
+        minHeight: "100vh",
+      }}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
       {/* --- Header --- */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>
           <h5 className="fw-semibold mb-1">Funds</h5>
           <div className="text-muted small">
@@ -54,8 +60,8 @@ const Funds = () => {
             <SiRazorpay size={16} color="#6c63ff" /> UPI
           </div>
         </div>
-        <div>
-          <Button variant="outline-primary" size="sm" className="me-2">
+        <div className="d-flex flex-wrap gap-2">
+          <Button variant="outline-primary" size="sm">
             <BiUpArrowCircle className="me-1" size={16} />
             Add funds
           </Button>
@@ -69,75 +75,31 @@ const Funds = () => {
       {/* --- Equity Section --- */}
       <Card className="shadow-sm mb-4 border-0">
         <Card.Body>
-          <div className="d-flex justify-content-between align-items-center mb-3">
+          <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <h6 className="fw-semibold mb-0">Equity</h6>
-            <div>
-              <Button variant="link" size="sm" className="text-primary">
+            <div className="d-flex flex-wrap gap-2">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 Console
               </Button>
-              <Button variant="link" size="sm" className="text-primary">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 View statement
               </Button>
-              <Button variant="link" size="sm" className="text-primary">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 Help <FiHelpCircle size={14} />
               </Button>
             </div>
           </div>
 
           <Row className="g-3">
-            <Col md={4}>
-              <div className="fund-label">Available margin</div>
-              <div className="fund-value">₹{fundData.equity.availableMargin.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Used margin</div>
-              <div className="fund-value">₹{fundData.equity.usedMargin.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Available cash</div>
-              <div className="fund-value">₹{fundData.equity.availableCash.toFixed(2)}</div>
-            </Col>
-
-            <Col md={4}>
-              <div className="fund-label">Opening balance</div>
-              <div className="fund-value">₹{fundData.equity.openingBalance.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Payin</div>
-              <div className="fund-value">₹{fundData.equity.payin.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Payout</div>
-              <div className="fund-value">₹{fundData.equity.payout.toFixed(2)}</div>
-            </Col>
-
-            <Col md={4}>
-              <div className="fund-label">SPAN</div>
-              <div className="fund-value">₹{fundData.equity.span.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Delivery margin</div>
-              <div className="fund-value">₹{fundData.equity.deliveryMargin.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Exposure</div>
-              <div className="fund-value">₹{fundData.equity.exposure.toFixed(2)}</div>
-            </Col>
-
-            <Col md={4}>
-              <div className="fund-label">Options premium</div>
-              <div className="fund-value">₹{fundData.equity.optionsPremium.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Collateral (Liquid funds)</div>
-              <div className="fund-value">₹{fundData.equity.collateralLiquid.toFixed(2)}</div>
-            </Col>
-            <Col md={4}>
-              <div className="fund-label">Collateral (Equity)</div>
-              <div className="fund-value">₹{fundData.equity.collateralEquity.toFixed(2)}</div>
-            </Col>
-
-            <Col md={4}>
+            {Object.entries(fundData.equity).map(([key, value]) => (
+              <Col md={4} sm={6} xs={12} key={key}>
+                <div className="fund-label">
+                  {key.replace(/([A-Z])/g, " $1")}
+                </div>
+                <div className="fund-value">₹{value.toFixed(2)}</div>
+              </Col>
+            ))}
+            <Col md={4} sm={6} xs={12}>
               <div className="fund-label fw-semibold">Total collateral</div>
               <div className="fund-value fw-bold text-success">
                 ₹{totalCollateral.toFixed(2)}
@@ -150,16 +112,16 @@ const Funds = () => {
       {/* --- Commodity Section --- */}
       <Card className="shadow-sm border-0">
         <Card.Body>
-          <div className="d-flex justify-content-between align-items-center mb-3">
+          <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <h6 className="fw-semibold mb-0">Commodity</h6>
-            <div>
-              <Button variant="link" size="sm" className="text-primary">
+            <div className="d-flex flex-wrap gap-2">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 Console
               </Button>
-              <Button variant="link" size="sm" className="text-primary">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 View statement
               </Button>
-              <Button variant="link" size="sm" className="text-primary">
+              <Button variant="link" size="sm" className="text-primary p-0">
                 Help <FiHelpCircle size={14} />
               </Button>
             </div>
@@ -167,14 +129,76 @@ const Funds = () => {
 
           <Row className="g-3">
             {Object.entries(fundData.commodity).map(([key, value]) => (
-              <Col md={4} key={key}>
-                <div className="fund-label">{key.replace(/([A-Z])/g, " $1")}</div>
+              <Col md={4} sm={6} xs={12} key={key}>
+                <div className="fund-label">
+                  {key.replace(/([A-Z])/g, " $1")}
+                </div>
                 <div className="fund-value">₹{value.toFixed(2)}</div>
               </Col>
             ))}
           </Row>
         </Card.Body>
       </Card>
+
+      {/* ✅ Responsive CSS */}
+      <style>{`
+        @media (max-width: 992px) {
+          .funds-page {
+            margin-left: 220px !important;
+            padding: 20px !important;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .funds-page {
+            margin-left: 0 !important;
+            margin-top: 60px !important;
+            padding: 16px !important;
+          }
+
+          .funds-page h5 {
+            font-size: 1rem !important;
+            text-align: center !important;
+            margin-bottom: 10px !important;
+          }
+
+          .funds-page .d-flex {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+          }
+
+          .funds-page .fund-label {
+            font-size: 0.85rem !important;
+            color: #666 !important;
+          }
+
+          .funds-page .fund-value {
+            font-size: 0.9rem !important;
+            font-weight: 600;
+          }
+
+          .funds-page .btn {
+            width: 100% !important;
+            text-align: center !important;
+          }
+
+          .funds-page .card {
+            margin-bottom: 16px !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .funds-page {
+            padding: 10px !important;
+          }
+          .funds-page .fund-label {
+            font-size: 0.8rem !important;
+          }
+          .funds-page .fund-value {
+            font-size: 0.85rem !important;
+          }
+        }
+      `}</style>
     </motion.div>
   );
 };

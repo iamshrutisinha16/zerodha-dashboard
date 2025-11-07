@@ -8,6 +8,7 @@ import Portfolio from "./pages/Portfolio";
 import Settings from "./pages/Settings";
 import Bids from "./pages/Bids";
 import Funds from "./pages/Funds";
+import AccountOverview from "./components/AccountOverview";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route path="/settings" element={<Settings />} />
             <Route path="/bids" element={<Bids />} />
             <Route path="/funds" element={<Funds />} />
+             <Route path="/accountoverview" element={<AccountOverview />} />
           </Routes>
         </div>
       </div>
