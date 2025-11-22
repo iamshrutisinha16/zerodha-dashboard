@@ -66,7 +66,7 @@ src/
 
 1. **Clone this repository**
    ```bash
-   git clone https://github.com/shrutisinha74168/zerodha-dashboard/
+   git clone https://github.com/iamshrutisinha16/zerodha-dashboard
 
 ## Install all dependencies
 npm install
